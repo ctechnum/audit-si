@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit SI - MSPP (collecte locale)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #0a2b4e;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .form-section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #e0e7ff;
+            background: #fafcff;
+        }
+
+        .form-section:nth-child(even) {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2a5298;
+            display: inline-block;
+        }
+
+        .question {
+            margin-bottom: 22px;
+        }
+
+        .question label {
+            display: block;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .question input[type="text"],
+        .question select,
+        .question textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.95em;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .question input:focus,
+        .question select:focus,
+        .question textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42,82,152,0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .scale-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .scale-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .submit-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #1e3c72;
+            transform: scale(1.01);
+        }
+
+        .status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8em;
+            color: #6c757d;
+            background: #f1f5f9;
+        }
+
+        .summary {
+            background: #f0f9ff;
+            border-left: 4px solid #2a5298;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 12px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.85em;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 Audit des Systèmes d’Information</h1>
+        <p>MUTUELLE DE SERVICES FINANCIERS POUR LA PROSPERITE (MSPP) – Bénin</p>
+        <p style="font-size:0.85em; margin-top:8px;">Toutes les réponses sont confidentielles</p>
+    </div>
+
+    <form id="auditForm">
+        <!-- SECTION 1 : IDENTIFICATION -->
+        <div class="form-section">
+            <div class="section-title">🔹 1. IDENTIFICATION</div>
+            <div class="question">
+                <label>1.1 Votre service / direction *</label>
+                <input type="text" name="service" required>
+            </div>
+            <div class="question">
+                <label>1.2 Votre fonction *</label>
+                <input type="text" name="fonction" required>
+            </div>
+            <div class="question">
+                <label>1.3 Ancienneté dans la MSPP *</label>
+                <select name="anciennete" required>
+                    <option value="">Sélectionnez</option>
+                    <option>Moins de 6 mois</option>
+                    <option>6 mois à 2 ans</option>
+                    <option>2 à 5 ans</option>
+                    <option>Plus de 5 ans</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SECTION 2 : GOUVERNANCE SI -->
+        <div class="form-section">
+            <div class="section-title">🔹 2. GOUVERNANCE SI</div>
+            <div class="question"><label>2.1 Existe-t-il un responsable SI identifié ? *</label>
+                <select name="gouv_responsable" required><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></div>
+            <div class="question"><label>2.2 Rôles et responsabilités de l’équipe SI sont-ils écrits ?</label>
+                <select name="gouv_roles"><option>Oui</option><option>Non</option><option>Partiellement</option></select></div>
+            <div class="question"><label>2.3 Comité de pilotage SI au moins 1 fois/trimestre ?</label>
+                <select name="gouv_comite"><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></div>
+            <div class="question"><label>2.4 Formation annuelle des utilisateurs aux logiciels ?</label>
+                <select name="gouv_formation"><option>Oui</option><option>Non</option><option>Parfois</option></select></div>
+            <div class="question"><label>2.5 Inventaire matériel/logiciel à jour ?</label>
+                <select name="gouv_inventaire"><option>Oui</option><option>Non</option><option>En cours</option></select></div>
+        </div>
+
+        <!-- SECTION 3 : APPLICATIF METIER -->
+        <div class="form-section">
+            <div class="section-title">🔹 3. APPLICATIF MÉTIER</div>
+            <div class="question"><label>3.1 Nom du logiciel de gestion principal ?</label><input type="text" name="app_nom"></div>
+            <div class="question"><label>3.2 Fonctionnalités présentes (plusieurs choix)</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="app_fonctions" value="Comptabilité"> Comptabilité</label>
+                    <label><input type="checkbox" name="app_fonctions" value="Epargne"> Épargne</label>
+                    <label><input type="checkbox" name="app_fonctions" value="Crédit"> Crédit</label>
+                    <label><input type="checkbox" name="app_fonctions" value="Clients"> Clients</label>
+                    <label><input type="checkbox" name="app_fonctions" value="Multisite"> Plusieurs agences</label>
+                    <label><input type="checkbox" name="app_fonctions" value="Etats"> États financiers</label>
+                </div>
+            </div>
+            <div class="question"><label>3.3 Sauvegardes de la base de données ?</label><select name="app_sauvegarde"><option>Automatiques</option><option>Manuelles</option><option>Non</option></select></div>
+            <div class="question"><label>3.4 Chaque utilisateur a son propre mot de passe ?</label><select name="app_mdp"><option>Oui</option><option>Non</option><option>Parfois</option></select></div>
+            <div class="question"><label>3.5 Conservation des traces (logs) des opérations sensibles ?</label><select name="app_logs"><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></div>
+            <div class="question"><label>3.6 Fréquence de panne du logiciel métier ?</label><select name="app_pannes"><option>Jamais</option><option>1 à 2 fois/mois</option><option>3 à 5 fois/mois</option><option>Plus de 5 fois/mois</option></select></div>
+        </div>
+
+        <!-- SECTION 4 : INFRASTRUCTURE -->
+        <div class="form-section">
+            <div class="section-title">🔹 4. INFRASTRUCTURE & RÉSEAU</div>
+            <div class="question"><label>4.1 Type d'OS majoritaire</label><select name="infra_os"><option>Windows</option><option>Linux</option><option>Mixte</option></select></div>
+            <div class="question"><label>4.2 Mises à jour sécurité appliquées ?</label><select name="infra_updates"><option>Automatiquement</option><option>Manuellement</option><option>Non</option></select></div>
+            <div class="question"><label>4.3 Antivirus actif sur tous les postes ?</label><select name="infra_antivirus"><option>Oui</option><option>Non</option><option>Sur certains</option></select></div>
+            <div class="question"><label>4.4 Agences reliées en temps réel au siège ?</label><select name="infra_liaison"><option>Oui</option><option>Non</option><option>Mode synchro différé</option></select></div>
+            <div class="question"><label>4.5 Onduleur protège serveur et réseau ?</label><select name="infra_onduleur"><option>Oui</option><option>Non</option><option>Uniquement serveur</option></select></div>
+        </div>
+
+        <!-- SECTION 5 : SÉCURITÉ -->
+        <div class="form-section">
+            <div class="section-title">🔹 5. SÉCURITÉ</div>
+            <div class="question"><label>5.1 Politique écrite des mots de passe ?</label><select name="sec_politique"><option>Oui</option><option>Non</option></select></div>
+            <div class="question"><label>5.2 Droits basés sur le poste (moindre privilège) ?</label><select name="sec_droits"><option>Oui</option><option>Non</option><option>Partiellement</option></select></div>
+            <div class="question"><label>5.3 Un utilisateur peut-il installer un logiciel ?</label><select name="sec_install"><option>Oui</option><option>Non</option><option>Après autorisation</option></select></div>
+            <div class="question"><label>5.4 Clés USB interdites ou contrôlées ?</label><select name="sec_usb"><option>Oui</option><option>Non</option><option>Parfois</option></select></div>
+            <div class="question"><label>5.5 Compte désactivé dans les 48h après départ ?</label><select name="sec_depart"><option>Oui</option><option>Non</option><option>Parfois</option></select></div>
+        </div>
+
+        <!-- SECTION 6 : CONTINUITÉ -->
+        <div class="form-section">
+            <div class="section-title">🔹 6. CONTINUITÉ D’ACTIVITÉ</div>
+            <div class="question"><label>6.1 Fréquence des sauvegardes</label><select name="cont_freq"><option>Tous les jours</option><option>Une fois par semaine</option><option>Moins souvent</option><option>Jamais</option></select></div>
+            <div class="question"><label>6.2 Copie hors site des sauvegardes ?</label><select name="cont_horssite"><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></div>
+            <div class="question"><label>6.3 Test de restauration effectué (6 derniers mois) ?</label><select name="cont_test"><option>Oui</option><option>Non</option></select></div>
+            <div class="question"><label>6.4 Procédure écrite en cas de panne majeure ?</label><select name="cont_procedure"><option>Oui</option><option>Non</option><option>En cours</option></select></div>
+            <div class="question"><label>6.5 Indisponibilité supportable par l’activité ?</label><select name="cont_tolerance"><option>Moins d’une heure</option><option>Une demi-journée</option><option>Une journée</option><option>Plus d’une journée</option></select></div>
+        </div>
+
+        <!-- SECTION 7 : PERCEPTION -->
+        <div class="form-section">
+            <div class="section-title">🔹 7. PERCEPTION ET INCIDENTS</div>
+            <div class="question"><label>7.1 Fréquence de lenteur (1=Jamais, 5=Très souvent)</label>
+                <div class="scale-group">
+                    <label>1<input type="radio" name="perf_lenteur" value="1"></label>
+                    <label>2<input type="radio" name="perf_lenteur" value="2"></label>
+                    <label>3<input type="radio" name="perf_lenteur" value="3"></label>
+                    <label>4<input type="radio" name="perf_lenteur" value="4"></label>
+                    <label>5<input type="radio" name="perf_lenteur" value="5"></label>
+                </div>
+            </div>
+            <div class="question"><label>7.2 Avez-vous déjà perdu des données saisies ?</label><select name="perf_perte"><option>Oui</option><option>Non</option></select></div>
+            <div class="question"><label>7.3 Obtenez-vous facilement les rapports ?</label><select name="perf_rapports"><option>Oui</option><option>Non</option><option>Parfois</option></select></div>
+            <div class="question"><label>7.4 Délai moyen de résolution d’un problème</label><select name="perf_delai"><option>Moins d’1 heure</option><option>1 à 24 heures</option><option>2 à 3 jours</option><option>Plus de 3 jours</option></select></div>
+            <div class="question"><label>7.5 Accès non autorisé constaté ?</label><select name="perf_acces"><option>Oui</option><option>Non</option></select></div>
+        </div>
+
+        <!-- SECTION 8 : DOCUMENTS & COMMENTAIRES -->
+        <div class="form-section">
+            <div class="section-title">🔹 8. DOCUMENTS & COMMENTAIRES</div>
+            <div class="question"><label>8.1 Documents fournis (inventaire, journal sauvegardes, politique mdp, rapport audit)</label><textarea name="docs" rows="3" placeholder="Indiquez 'envoyé par mail' ou décrivez les documents"></textarea></div>
+            <div class="question"><label>Commentaires libres</label><textarea name="commentaires" rows="3"></textarea></div>
+        </div>
+
+        <div style="padding:20px 30px 30px 30px;">
+            <button type="button" class="submit-btn" id="showSummaryBtn">📋 AFFICHER LE RÉSUMÉ DE L’AUDIT</button>
+            <div id="statusMsg" class="status"></div>
+            <div id="summaryArea" class="summary"></div>
+            <p style="font-size:12px; text-align:center; margin-top:12px;">
+                ✅ Aucune donnée n’est envoyée par email. Vous pouvez copier/coller le résumé ou imprimer cette page.
+            </p>
+        </div>
+    </form>
+    <footer>
+        Audit SI – MSPP | Toutes les informations restent confidentielles
+    </footer>
+</div>
+
+<script>
+    document.getElementById("showSummaryBtn").addEventListener("click", function() {
+        // Récupérer toutes les valeurs du formulaire
+        const form = document.getElementById("auditForm");
+        const formData = new FormData(form);
+        
+        let messageBody = "📋 RAPPORT D'AUDIT SI - MSPP\n";
+        messageBody += "─────────────────────────────────────\n\n";
+        
+        let fonctionsList = [];
+        
+        for (let [name, value] of formData.entries()) {
+            if (value && value.trim() !== "") {
+                if (name === "app_fonctions") {
+                    fonctionsList.push(value);
+                } else {
+                    const labels = {
+                        service: "Service",
+                        fonction: "Fonction",
+                        anciennete: "Ancienneté",
+                        gouv_responsable: "2.1 Responsable SI identifié",
+                        gouv_roles: "2.2 Rôles écrits",
+                        gouv_comite: "2.3 Comité de pilotage",
+                        gouv_formation: "2.4 Formation annuelle",
+                        gouv_inventaire: "2.5 Inventaire à jour",
+                        app_nom: "3.1 Logiciel de gestion",
+                        app_sauvegarde: "3.3 Sauvegardes",
+                        app_mdp: "3.4 Mots de passe individuels",
+                        app_logs: "3.5 Logs conservés",
+                        app_pannes: "3.6 Fréquence des pannes",
+                        infra_os: "4.1 Type d'OS",
+                        infra_updates: "4.2 Mises à jour",
+                        infra_antivirus: "4.3 Antivirus actif",
+                        infra_liaison: "4.4 Liaison agences",
+                        infra_onduleur: "4.5 Onduleur",
+                        sec_politique: "5.1 Politique mots de passe",
+                        sec_droits: "5.2 Droits par poste",
+                        sec_install: "5.3 Installation logiciels",
+                        sec_usb: "5.4 Clés USB contrôlées",
+                        sec_depart: "5.5 Désactivation compte départ",
+                        cont_freq: "6.1 Fréquence sauvegardes",
+                        cont_horssite: "6.2 Copie hors site",
+                        cont_test: "6.3 Test restauration",
+                        cont_procedure: "6.4 Procédure panne",
+                        cont_tolerance: "6.5 Tolérance indisponibilité",
+                        perf_perte: "7.2 Perte de données",
+                        perf_rapports: "7.3 Accès aux rapports",
+                        perf_delai: "7.4 Délai résolution",
+                        perf_acces: "7.5 Accès non autorisé",
+                        docs: "8.1 Documents fournis",
+                        commentaires: "Commentaires"
+                    };
+                    const displayName = labels[name] || name;
+                    messageBody += `${displayName}: ${value}\n`;
+                }
+            }
+        }
+        
+        if (fonctionsList.length > 0) {
+            messageBody += `3.2 Fonctionnalités: ${fonctionsList.join(", ")}\n`;
+        }
+        
+        const lenteurRad = document.querySelector('input[name="perf_lenteur"]:checked');
+        if(lenteurRad) {
+            messageBody += `7.1 Fréquence de lenteur: ${lenteurRad.value}/5\n`;
+        }
+        
+        messageBody += "\n─────────────────────────────────────\n";
+        messageBody += "Fin du rapport d'audit";
+        
+        // Afficher le résumé dans la zone prevue
+        const summaryDiv = document.getElementById("summaryArea");
+        summaryDiv.textContent = messageBody;
+        summaryDiv.style.display = "block";
+        
+        // Message de confirmation
+        const statusDiv = document.getElementById("statusMsg");
+        statusDiv.className = "status success";
+        statusDiv.innerText = "✅ Résumé généré avec succès. Vous pouvez maintenant le copier (Ctrl+C) ou imprimer la page.";
+        setTimeout(() => { statusDiv.style.display = 'none'; }, 5000);
+        
+        // Faire défiler jusqu'au résumé
+        summaryDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+</script>
+</body>
+</html>
